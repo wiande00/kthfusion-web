@@ -1,0 +1,1846 @@
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme:dark;
+  --bg:#17181B;
+  --surface:#202125;
+  --surface-2:#28292D;
+  --ink:#F3F2EE;
+  --muted:#ABAEB5;
+  --line:#37383C;
+  --accent:#FF7A47;
+  --accent-ink:#14161A;
+  --accent-soft:#3D2719;
+  --code-ground:#0A0A0C;
+
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  padding-inline:0;
+}
+img{max-width:100%;}
+a{color:inherit;}
+h1,h2,h3{
+  font-family:var(--font-display);
+  font-weight:700;
+  text-wrap:balance;
+  margin:0;
+  letter-spacing:-0.01em;
+}
+p{margin:0;}
+.wrap{
+  width:100%;
+  max-width:1120px;
+  margin-inline:auto;
+  padding-inline:24px;
+}
+
+/* ---------- Header ---------- */
+header.site{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:50;
+  background:rgba(0, 0, 0, 0.38);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-row{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-block:14px;
+  gap:24px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:19px;
+  letter-spacing:0.01em;
+  color:var(--ink);
+}
+.brand svg, .brand img{display:block; height:24px; width:auto;}
+.header-date{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  letter-spacing:0.04em;
+  color:var(--ink);
+  white-space:nowrap;
+  background:var(--accent-soft);
+  border:1px solid var(--accent);
+  border-radius:20px;
+  padding:6px 14px 6px 12px;
+}
+.header-date .dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--accent);
+  flex:none;
+}
+.header-date .label{color:var(--accent); font-weight:600;}
+nav.links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+nav.links a{
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+  color:var(--muted);
+  padding-block:4px;
+  border-bottom:1px solid transparent;
+  transition:color .15s ease, border-color .15s ease;
+}
+nav.links a:hover{color:var(--ink);}
+nav.links a[aria-current="page"]{color:var(--ink); border-color:var(--accent);}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:14px;
+  text-decoration:none;
+  padding:10px 18px;
+  border-radius:3px;
+  border:1px solid transparent;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--accent); color:var(--accent-ink);}
+.btn-primary:hover{filter:brightness(1.06);}
+.btn-ghost{border-color:var(--accent); color:var(--ink); background:transparent;}
+.btn-ghost:hover{background:var(--accent); color:var(--accent-ink);}
+.nav-cta{display:flex; align-items:center; gap:18px;}
+.menu-toggle{display:none;}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  padding-block:64px 56px;
+  border-bottom:2px solid var(--line);
+  background:
+    radial-gradient(640px circle at 90% -8%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 68%),
+    var(--bg);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(var(--line) 1.3px, transparent 1.3px);
+  background-size:26px 26px;
+  mask-image:linear-gradient(to bottom, black, transparent 88%);
+  -webkit-mask-image:linear-gradient(to bottom, black, transparent 88%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative; z-index:1;}
+.hero-sparks{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+.hero-spark{
+  position:absolute;
+  top:var(--t);
+  left:var(--l);
+  width:2.5px;
+  height:2.5px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 5px 1.5px var(--accent);
+  opacity:0;
+  animation:hero-spark-twinkle var(--dur,5.5s) ease-in-out infinite;
+  animation-delay:var(--d,0s);
+}
+@keyframes hero-spark-twinkle{
+  0%{opacity:0; transform:scale(.4);}
+  12%{opacity:1; transform:scale(1);}
+  24%{opacity:0; transform:scale(.4);}
+  100%{opacity:0; transform:scale(.4);}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-spark{animation:none; opacity:0;}
+}
+.hero-logo{
+  width:64px;
+  height:auto;
+  margin-bottom:22px;
+  display:block;
+}
+.hero h1{
+  font-size:clamp(44px,7vw,84px);
+  line-height:0.95;
+  margin-block:16px 18px;
+}
+.hero .lede{
+  font-size:17px;
+  color:var(--muted);
+  max-width:46ch;
+  margin-bottom:28px;
+}
+.hero-cta{display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+.text-link{
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  border-bottom:1px solid var(--line);
+  padding-bottom:2px;
+}
+.text-link:hover{border-color:var(--accent);}
+
+/* ---------- Stats ---------- */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--line);
+  border-bottom:2px solid var(--line);
+}
+.stat{
+  padding:28px 24px;
+  background:var(--bg);
+}
+.stat:nth-child(4){background:#121316;}
+.stat .num{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:34px;
+}
+.stat .label{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+/* ---------- Sections ---------- */
+section.block{
+  padding-block:64px;
+  border-bottom:1px solid var(--line);
+}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:24px;
+  margin-bottom:36px;
+  flex-wrap:wrap;
+}
+.section-head h2{font-size:clamp(26px,3.4vw,36px);}
+.section-head .desc{color:var(--muted); font-size:15px; max-width:48ch; margin-top:10px;}
+
+/* ---------- Exhibitor tiles ---------- */
+.tile-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.tile{
+  background:var(--surface);
+  padding:32px 28px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:20px;
+  min-height:180px;
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:19px;
+}
+.tile .avatar{
+  flex:none;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--surface-2);
+  color:var(--accent);
+  font-family:var(--font-mono);
+  font-weight:600;
+  font-size:17px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.tile .logo{
+  flex:none;
+  width:68px;
+  height:68px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:#fff;
+  padding:8px;
+  object-fit:contain;
+}
+.tile-logo-only{
+  background:#fff;
+  align-items:center;
+  justify-content:center;
+  padding:36px;
+}
+.tile-logo-only img{
+  max-width:100%;
+  max-height:104px;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+}
+.tile-cta{
+  background:var(--surface-2);
+  border:1px dashed var(--line);
+  text-decoration:none;
+  color:var(--ink);
+  transition:border-color .15s ease, background-color .15s ease;
+}
+.tile-cta:hover{border-color:var(--accent); background:var(--accent-soft);}
+.tile-cta .cta-label{font-family:var(--font-display); font-weight:700; font-size:19px;}
+.tile-cta .cta-sub{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  color:var(--accent);
+  letter-spacing:0.02em;
+}
+
+/* ---------- Pricing ---------- */
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.price-card{
+  box-shadow:inset 0 3px 0 var(--accent);
+  background:var(--surface);
+  padding:28px 26px 30px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+.price-card .badge{
+  position:absolute;
+  top:16px; right:16px;
+  font-family:var(--font-mono);
+  font-size:10px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--accent);
+  border:1px solid var(--accent);
+  border-radius:20px;
+  padding:3px 9px;
+}
+.price-card .tier{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+.price-card .amount{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:30px;
+  margin-bottom:20px;
+}
+.price-card .amount sup{font-family:var(--font-mono); font-size:13px; font-weight:500; color:var(--muted); margin-left:4px;}
+.price-card ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.price-card li{
+  font-size:13.5px;
+  color:var(--muted);
+  padding-left:16px;
+  position:relative;
+  line-height:1.4;
+}
+.price-card li::before{
+  content:"";
+  position:absolute;
+  left:0; top:7px;
+  width:7px; height:1px;
+  background:var(--accent);
+}
+
+/* ---------- Form ---------- */
+.form-card{
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:4px;
+  padding:32px;
+}
+.field-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:20px;
+}
+.field label{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.field input{
+  font-family:var(--font-body);
+  font-size:15px;
+  padding:11px 14px;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:var(--bg);
+  color:var(--ink);
+}
+.field input:focus{
+  outline:2px solid var(--accent);
+  outline-offset:1px;
+  border-color:var(--accent);
+}
+.package-options{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.package-option{
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:10px 16px;
+  font-size:14px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:var(--bg);
+}
+.package-option:has(input:checked){border-color:var(--accent); color:var(--accent);}
+.package-option input{accent-color:var(--accent);}
+.form-success{
+  display:none;
+  border:1px solid var(--accent);
+  background:var(--accent-soft);
+  color:var(--ink);
+  padding:16px 20px;
+  border-radius:3px;
+  font-size:14px;
+  margin-top:24px;
+}
+.form-success.show{display:block;}
+.form-note{font-size:13px; color:var(--muted); margin-top:18px;}
+
+/* ---------- Startup callout ---------- */
+.callout{
+  border:1px solid var(--accent);
+  border-radius:4px;
+  padding:32px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:24px;
+  flex-wrap:wrap;
+  background:var(--accent-soft);
+}
+.callout h3{font-size:19px;}
+.callout p{color:var(--muted); font-size:14px; margin-top:6px;}
+
+/* ---------- CTA banner ---------- */
+.cta-banner{
+  background:var(--ink);
+  color:var(--bg);
+  border-radius:4px;
+  padding:44px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:32px;
+  flex-wrap:wrap;
+}
+:root[data-theme="dark"] .cta-banner, @media (prefers-color-scheme: dark){}
+.cta-banner h3{color:var(--bg); font-size:clamp(22px,3vw,30px);}
+.cta-banner p{color:color-mix(in srgb, var(--bg) 70%, transparent); margin-top:8px; font-size:14px;}
+.cta-banner .btn-primary{background:var(--accent); color:#fff;}
+
+/* ---------- Research corner ---------- */
+.area{
+  border-top:1px solid var(--line);
+  padding-block:30px;
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:32px;
+}
+.area:last-child{border-bottom:none;}
+.area h3{font-size:20px;}
+.area .count{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--muted);
+  margin-top:6px;
+}
+.table-wrap{overflow-x:auto;}
+.schedule{
+  width:100%;
+  border-collapse:collapse;
+}
+.schedule th{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:left;
+  padding:0 16px 10px 0;
+  border-bottom:1px solid var(--line);
+  white-space:nowrap;
+}
+.schedule th.time-col, .schedule td.time{text-align:right; padding-right:0;}
+.schedule td{
+  padding:13px 16px 13px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14px;
+  vertical-align:top;
+}
+.schedule tr:last-child td{border-bottom:none;}
+.schedule .name{font-weight:600; white-space:nowrap;}
+.schedule .role{color:var(--muted); font-size:13px;}
+.schedule td.time{
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--ink);
+  white-space:nowrap;
+}
+
+/* ---------- FAQ ---------- */
+.faq-list{
+  max-width:760px;
+}
+details.faq-item{
+  border-top:1px solid var(--line);
+  padding-block:20px;
+}
+details.faq-item:last-child{border-bottom:1px solid var(--line);}
+details.faq-item summary{
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:18px;
+}
+details.faq-item summary::-webkit-details-marker{display:none;}
+details.faq-item summary .plus{
+  font-family:var(--font-mono);
+  font-size:20px;
+  color:var(--accent);
+  flex:none;
+  transition:transform .18s ease;
+}
+details.faq-item[open] summary .plus{transform:rotate(45deg);}
+details.faq-item .answer{
+  color:var(--muted);
+  font-size:15px;
+  max-width:64ch;
+  margin-top:14px;
+  line-height:1.65;
+}
+details.faq-item .answer a{color:var(--accent); font-weight:600; text-decoration:none;}
+details.faq-item .answer a:hover{text-decoration:underline;}
+
+/* ---------- Footer ---------- */
+footer.site{
+  padding-block:56px 40px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  gap:40px;
+  padding-bottom:40px;
+  border-bottom:1px solid var(--line);
+}
+.footer-grid h4{
+  font-family:var(--font-display);
+  font-size:15px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+.footer-grid a{
+  display:block;
+  text-decoration:none;
+  font-size:14px;
+  padding-block:5px;
+  color:var(--ink);
+}
+.footer-grid a:hover{color:var(--accent);}
+.footer-addr p{font-size:14px; margin-bottom:4px;}
+.footer-addr .muted{color:var(--muted);}
+.social-row{display:flex; gap:14px; margin-top:16px;}
+.social-row a{
+  width:34px; height:34px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--ink);
+  text-decoration:none;
+}
+.social-row a:hover{border-color:var(--accent); color:var(--accent);}
+.social-row svg{display:block;}
+.foot-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:24px;
+  font-size:13px;
+  color:var(--muted);
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .stat:nth-child(2){border-right:none;}
+  .tile-grid{grid-template-columns:repeat(2,1fr);}
+  .header-date{display:none;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .field-row{grid-template-columns:1fr;}
+  .area{grid-template-columns:1fr;}
+  .people{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr; gap:28px;}
+  nav.links{display:none;}
+  .menu-toggle{display:inline-flex;}
+}
+@media (max-width:520px){
+  .tile-grid{grid-template-columns:1fr;}
+  .cta-banner{flex-direction:column; align-items:flex-start;}
+}
+
+/* ---------- Hero: event panel ---------- */
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  gap:56px;
+  align-items:center;
+}
+.hero-main h1{margin-top:16px;}
+.hero-event{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:28px;
+  padding-left:40px;
+  border-left:1px solid var(--line);
+}
+.event-facts{margin:0; display:flex; flex-direction:column; gap:22px; width:100%;}
+.event-facts .fact{padding-top:18px; border-top:1px solid var(--line);}
+.event-facts .fact:first-child{padding-top:0; border-top:none;}
+.event-facts dt{
+  display:flex; align-items:center; gap:8px;
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:500;
+  margin-bottom:6px;
+}
+.event-facts .dot{width:6px; height:6px; border-radius:50%; background:var(--accent); flex:none;}
+.event-facts dd{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:22px;
+  line-height:1.2;
+}
+.event-facts dd.sub{
+  font-family:var(--font-body);
+  font-weight:400;
+  font-size:14px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr; gap:36px;}
+  .hero-event{
+    padding-left:0; border-left:none;
+  }
+  .event-facts{gap:16px;}
+  .event-facts dd{font-size:18px;}
+}
+
+/* ---------- Softer logo tiles (dark theme) ---------- */
+.tile-logo-only{background:#DCD8D0;}
+.tile-logo-only img{mix-blend-mode:multiply;}
+
+/* ---------- Quiet end-of-page CTA ---------- */
+.end-cta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:24px;
+  flex-wrap:wrap;
+  padding-top:32px;
+  border-top:1px solid var(--line);
+}
+.end-cta h3{font-size:18px;}
+.end-cta p{color:var(--muted); font-size:14px; margin-top:4px;}
+
+/* ---------- Greeting + one big number ---------- */
+.greeting{
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+  gap:64px;
+  align-items:center;
+}
+.greeting h2{font-size:clamp(28px,3.6vw,40px); margin-bottom:20px;}
+.greeting-text p{font-size:18px; line-height:1.6; max-width:52ch; color:var(--muted);}
+.greeting-text p + p{margin-top:14px;}
+.greeting-text .signature{color:var(--ink); font-weight:600; font-size:16px; margin-top:24px;}
+.big-number .num{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(96px,14vw,168px);
+  line-height:0.9;
+  color:var(--accent);
+}
+.big-number .label{font-size:20px; margin-top:12px;}
+
+@media (max-width:860px){
+  .greeting{grid-template-columns:1fr; gap:40px;}
+}
+
+/* ---------- Two big numbers ---------- */
+.big-numbers{display:flex; flex-direction:column; gap:40px;}
+.big-numbers .num{font-size:clamp(80px,10vw,128px);}
+
+/* ---------- Hero: split, oversized logo ---------- */
+.hero{
+  padding-block:clamp(88px,12vw,148px);
+  background:var(--bg);
+}
+.hero::before{display:none;}
+.hero-hex{
+  position:absolute;
+  top:50%;
+  right:-7%;
+  width:clamp(380px,46vw,620px);
+  height:auto;
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+.hero-text{position:relative; max-width:560px;}
+.hero h1{
+  font-size:clamp(64px,10vw,128px);
+  line-height:0.9;
+  text-transform:uppercase;
+  letter-spacing:0.02em;
+  margin:0 0 32px;
+}
+.hero-when{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(24px,3vw,34px);
+  line-height:1.2;
+}
+.hero-where{font-size:clamp(16px,1.8vw,19px); color:var(--muted); margin-top:8px;}
+.hero .hero-cta{gap:14px; margin-top:40px;}
+.btn-lg{font-size:16px; padding:14px 26px;}
+
+@media (max-width:860px){
+  .hero{padding-block:64px 72px;}
+  .hero-hex{
+    top:-40px;
+    right:-90px;
+    width:260px;
+    transform:none;
+    opacity:0.9;
+  }
+  .hero h1{margin-top:150px;}
+}
+@media (max-width:520px){
+  .hero .hero-cta{flex-direction:column; align-items:stretch;}
+  .hero .hero-cta .btn{justify-content:center;}
+}
+
+/* ---------- Schedule: same columns in every table ---------- */
+.schedule{table-layout:fixed; min-width:520px;}
+.schedule th:nth-child(1){width:34%;}
+.schedule th.time-col{width:72px;}
+.schedule .name{white-space:normal;}
+.schedule th{
+  font-family:var(--font-body);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
+}
+@media (max-width:520px){
+  .schedule{min-width:0;}
+  .schedule th.time-col{width:52px;}
+  .schedule td{padding-right:10px;}
+}
+
+/* ---------- Hero logo: smaller, kept inside the page ---------- */
+.hero-hex{
+  right:max(24px, calc((100vw - 1120px) / 2 + 24px));
+  width:clamp(260px,30vw,420px);
+}
+@media (max-width:860px){
+  .hero-hex{
+    top:40px;
+    right:24px;
+    width:120px;
+    opacity:1;
+  }
+  .hero h1{margin-top:120px;}
+}
+
+/* ---------- Hero: spotlight, shockwave and plasma orbits ---------- */
+/* drawn over the logo (rings and far orbit halves are clipped around it in the script) but under the text */
+.hero-plasma{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:2;
+  pointer-events:none;
+}
+.hero-hex{z-index:1;}
+.hero .wrap{z-index:3;}
+.hero-spot{
+  position:absolute;
+  top:50%;
+  right:max(24px, calc((100vw - 1120px) / 2 + 24px));
+  width:clamp(260px,30vw,420px);
+  aspect-ratio:486 / 513;
+  transform:translateY(-50%) scale(2.4);
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 45%, transparent), color-mix(in srgb, var(--accent) 12%, transparent) 55%, transparent);
+  pointer-events:none;
+  z-index:0;
+  opacity:0;
+  animation:spot-on 2.6s ease-out 1s forwards;
+}
+.hero-hex{animation:hex-on 2.6s ease-out 1s both;}
+@keyframes spot-on{
+  0%{opacity:0;}
+  4%{opacity:.5;}
+  7%{opacity:0;}
+  16%{opacity:0;}
+  19%{opacity:.7;}
+  22%{opacity:.05;}
+  34%{opacity:0;}
+  38%{opacity:1; scale:1.2;}
+  60%{opacity:1; scale:1;}
+  100%{opacity:1;}
+}
+@keyframes hex-on{
+  0%{filter:brightness(.25) saturate(.4);}
+  4%{filter:brightness(.7);}
+  7%,16%{filter:brightness(.25) saturate(.4);}
+  19%{filter:brightness(.9);}
+  22%,34%{filter:brightness(.3) saturate(.5);}
+  38%{filter:brightness(1.35) saturate(1.1);}
+  70%,100%{filter:brightness(1);}
+}
+@media (max-width:860px){
+  .hero-spot{
+    top:40px;
+    right:24px;
+    width:120px;
+    transform:scale(2.6);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-spot{animation:none; opacity:1;}
+  .hero-hex{animation:none;}
+}
+
+/* ---------- Add to calendar ---------- */
+details.cal{position:relative; display:inline-block; margin-top:14px;}
+details.cal summary{
+  list-style:none;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink);
+  border-bottom:1px solid var(--line);
+  padding-bottom:2px;
+}
+details.cal summary::-webkit-details-marker{display:none;}
+details.cal summary:hover, details.cal[open] summary{border-color:var(--accent);}
+details.cal summary svg{color:var(--accent);}
+.cal-menu{
+  position:absolute;
+  top:calc(100% + 8px);
+  left:0;
+  z-index:10;
+  min-width:220px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:6px;
+  display:flex;
+  flex-direction:column;
+}
+.cal-menu a{
+  text-decoration:none;
+  font-size:14px;
+  padding:9px 12px;
+  border-radius:3px;
+}
+.cal-menu a:hover{background:var(--surface-2); color:var(--accent);}
+
+/* ---------- Photos and their placeholders ---------- */
+.photo{margin:0;}
+.photo img, .photo-placeholder{
+  display:block;
+  width:100%;
+  border-radius:4px;
+}
+.photo img{height:100%; object-fit:cover;}
+.photo-wide{aspect-ratio:16 / 7;}
+.photo-side{aspect-ratio:4 / 3;}
+.photo-placeholder{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:var(--surface);
+  border:1px dashed var(--line);
+  color:var(--muted);
+  text-align:center;
+  padding:24px;
+}
+.photo-placeholder svg{color:var(--accent);}
+.photo-placeholder span{font-weight:600; color:var(--ink);}
+.photo-placeholder small{font-size:13px;}
+.research-teaser{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+  gap:56px;
+  align-items:center;
+}
+.research-teaser .desc{margin-bottom:20px;}
+.photo-portrait{aspect-ratio:4 / 5;}
+.intro h2{font-size:clamp(28px,3.6vw,40px); margin-bottom:20px;}
+.intro p{font-size:19px; line-height:1.65; max-width:48ch; color:var(--muted);}
+.intro p:first-of-type{color:var(--ink);}
+.intro p + p{margin-top:14px;}
+.lead-note{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);
+  gap:64px;
+  align-items:center;
+}
+.lead-note .photo{max-width:420px; width:100%; justify-self:end;}
+.research-intro{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  gap:56px;
+  align-items:center;
+}
+@media (max-width:860px){
+  .research-teaser, .lead-note, .research-intro{grid-template-columns:1fr; gap:32px;}
+  .photo-wide{aspect-ratio:16 / 9;}
+}
+@media (max-width:860px){
+  .lead-note .photo{max-width:260px; justify-self:start;}
+}
+
+/* ---------- "What is Fusion?": text and numbers split by a hairline ---------- */
+.greeting .big-numbers{
+  display:grid;
+  grid-auto-flow:column;
+  justify-content:start;
+  gap:clamp(28px,4vw,56px);
+  align-self:stretch;
+  align-content:center;
+  align-items:start;
+  padding-left:clamp(32px,5vw,64px);
+  border-left:1px solid var(--line);
+}
+.greeting .big-numbers .num{font-size:clamp(64px,7vw,96px);}
+.greeting .big-numbers .label{font-size:16px; color:var(--muted); max-width:14ch;}
+@media (max-width:860px){
+  .greeting .big-numbers{
+    padding-left:0;
+    padding-top:32px;
+    border-left:none;
+    border-top:1px solid var(--line);
+  }
+}
+
+/* ---------- Hero: days to go ---------- */
+.hero-days{display:flex; flex-direction:column; margin-top:32px;}
+.hero-days[hidden]{display:none;}
+.hero-days .num{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(56px,7vw,88px);
+  line-height:0.9;
+  color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.hero-days .label{font-size:17px; color:var(--muted); margin-top:6px;}
+
+/* ---------- Footer: a line with the hexagon logo in the middle ---------- */
+footer.site{padding-top:24px;}
+footer.site::before{
+  content:"";
+  display:block;
+  height:28px;
+  margin-bottom:56px;
+  background:
+    url("fusionLogo.png") center / auto 28px no-repeat,
+    linear-gradient(to right,
+      var(--line) calc(50% - 30px), transparent calc(50% - 30px),
+      transparent calc(50% + 30px), var(--line) calc(50% + 30px)) center / 100% 1px no-repeat;
+  max-width:1072px;
+  width:calc(100% - 48px);
+  margin-inline:auto;
+}
+
+/* ---------- Header: floating glass bar ---------- */
+/* the header floats over the page, so it takes no room of its own (negative margin)
+   and main is pushed down by the same amount; the hero instead runs up behind it */
+:root{--bar-space:84px;}
+header.site{
+  top:0;
+  padding-top:12px;
+  margin-bottom:calc(-1 * var(--bar-space));
+  background:none;
+  border-bottom:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  pointer-events:none;
+}
+header.site .nav-row{
+  pointer-events:auto;
+  width:calc(100% - 32px);
+  max-width:1088px;
+  padding:10px 10px 10px 20px;
+  border-radius:14px;
+  background:rgba(23,24,27,0.62);
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 10px 30px rgba(0,0,0,0.35);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  backdrop-filter:blur(14px) saturate(140%);
+}
+header.site .btn{border-radius:8px;}
+main{padding-top:var(--bar-space);}
+main:has(> .hero:first-child){padding-top:0;}
+.hero{padding-top:calc(clamp(88px,12vw,148px) + var(--bar-space));}
+@media (max-width:860px){
+  .hero{padding-top:calc(64px + var(--bar-space));}
+}
+
+/* ---------- Nav links: sliding orange underline ---------- */
+nav.links a{
+  position:relative;
+  border-bottom:none;
+}
+nav.links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-2px;
+  height:2px;
+  border-radius:2px;
+  background:var(--accent);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .25s ease;
+}
+nav.links a:hover::after,
+nav.links a[aria-current="page"]::after{transform:scaleX(1);}
+nav.links a[aria-current="page"]{color:var(--ink);}
+@media (prefers-reduced-motion: reduce){
+  nav.links a::after{transition:none;}
+}
+@media (max-width:860px){
+  /* keep the small hexagon and its glow clear of the floating bar */
+  .hero-hex, .hero-spot{top:calc(40px + var(--bar-space));}
+}
+
+/* ---------- Big numbers: rise in, count up, then shine ---------- */
+.big-number{transition:opacity .6s ease, transform .6s ease;}
+.big-number.is-waiting{opacity:0; transform:translateY(18px);}
+.big-number .num{font-variant-numeric:tabular-nums;}
+.big-number .num.shine{
+  background:linear-gradient(110deg, var(--accent) 42%, #FFE3D3 50%, var(--accent) 58%);
+  background-size:300% 100%;
+  background-position:100% 0;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:num-shine 1.2s ease-out forwards;
+}
+@keyframes num-shine{
+  to{background-position:0 0;}
+}
+
+/* ---------- Scroll reveal: fade and rise in ---------- */
+.reveal{transition:opacity .7s ease, transform .7s ease;}
+.reveal.is-waiting{opacity:0; transform:translateY(20px);}
+
+/* ---------- "Next could be you": a light sweeps across every few seconds ---------- */
+.tile-cta{
+  position:relative;
+  overflow:hidden;
+  border-color:color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+.tile-cta > *{position:relative; z-index:1;}
+.tile-cta::after{
+  content:"";
+  position:absolute;
+  top:-50%;
+  bottom:-50%;
+  left:-60%;
+  width:45%;
+  background:linear-gradient(100deg,
+    transparent,
+    color-mix(in srgb, var(--accent) 22%, transparent) 40%,
+    rgba(255,235,220,0.22) 50%,
+    color-mix(in srgb, var(--accent) 22%, transparent) 60%,
+    transparent);
+  transform:skewX(-18deg);
+  animation:tile-shine 4.5s ease-in-out 1s infinite;
+  pointer-events:none;
+}
+@keyframes tile-shine{
+  0%{left:-60%;}
+  35%,100%{left:130%;}
+}
+.tile-cta:hover{box-shadow:0 0 0 1px var(--accent), 0 0 28px color-mix(in srgb, var(--accent) 30%, transparent);}
+@media (prefers-reduced-motion: reduce){
+  .tile-cta::after{animation:none; display:none;}
+}
+@media (max-width:860px){
+  /* on phones the hexagon sits centred at the top of the hero */
+  .hero-hex, .hero-spot{
+    width:140px;
+    right:auto;
+    left:calc(50% - 70px);
+  }
+  .hero h1{margin-top:150px;}
+}
+
+/* ---------- Hero countdown: days, hours and minutes ---------- */
+.hero-days{flex-direction:row; gap:clamp(20px,3vw,36px);}
+.hero-days .unit{display:flex; flex-direction:column;}
+.hero-days .unit + .unit{padding-left:clamp(20px,3vw,36px); border-left:1px solid var(--line);}
+@media (max-width:860px){
+  /* on phones the two numbers sit centred under the photo */
+  .greeting .big-numbers{justify-content:center; text-align:center;}
+  .greeting .big-numbers .label{margin-inline:auto;}
+}
+
+/* the hexagon divider above the footer already closes the page, so the last section needs no line of its own */
+main > section:last-child{border-bottom:none;}
+
+/* ---------- Package cards as selectable buttons ---------- */
+.pricing-grid{gap:16px; background:none; border:none; align-items:stretch;}
+button.price-card{
+  font:inherit;
+  color:inherit;
+  text-align:left;
+  cursor:pointer;
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:8px;
+  box-shadow:inset 0 3px 0 var(--accent);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease;
+}
+button.price-card:hover,
+button.price-card:focus-visible{
+  transform:translateY(-6px);
+  border-color:color-mix(in srgb, var(--accent) 50%, var(--line));
+  box-shadow:inset 0 3px 0 var(--accent), 0 14px 30px rgba(0,0,0,0.35);
+  outline:none;
+}
+button.price-card[aria-pressed="true"]{
+  transform:translateY(-8px);
+  border-color:var(--accent);
+  background:color-mix(in srgb, var(--accent) 7%, var(--surface));
+  box-shadow:inset 0 3px 0 var(--accent), 0 16px 34px rgba(0,0,0,0.4), 0 0 0 1px var(--accent);
+}
+/* a small "Selected" tag on the chosen card */
+button.price-card[aria-pressed="true"]::after{
+  content:"Selected";
+  position:absolute;
+  top:16px;
+  right:16px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--accent-ink);
+  background:var(--accent);
+  border-radius:20px;
+  padding:3px 10px;
+}
+@media (prefers-reduced-motion: reduce){
+  button.price-card{transition:none;}
+}
+
+/* ---------- Registration form: spam trap and error message ---------- */
+.honeypot{position:absolute; left:-9999px; width:1px; height:1px; opacity:0;}
+.form-error{border-color:#E5534B; background:color-mix(in srgb, #E5534B 12%, var(--surface));}
+.form-success a{color:var(--accent); font-weight:600;}
+#f-submit:disabled{opacity:.6; cursor:wait;}
+
+/* ---------- Hero countdown: same type as the 21 and 31 ---------- */
+.hero-days .num{
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:0;
+}
+
+/* the light sweeps across 21 and 31 again every 3 seconds */
+.big-number .num.shine{animation:num-shine-loop 3s ease-out infinite;}
+@keyframes num-shine-loop{
+  0%{background-position:100% 0;}
+  40%,100%{background-position:0 0;}
+}
+@media (prefers-reduced-motion: reduce){
+  .big-number .num.shine{animation:none;}
+}
+
+/* ---------- Photo frames: the shape lives on the placeholder or image itself ---------- */
+/* (a percentage height inside an aspect-ratio box is ignored by some browsers, e.g. Safari) */
+.photo-wide, .photo-side, .photo-portrait{aspect-ratio:auto;}
+.photo img, .photo-placeholder{height:auto;}
+.photo-wide > img, .photo-wide > .photo-placeholder{aspect-ratio:16 / 7;}
+.photo-side > img, .photo-side > .photo-placeholder{aspect-ratio:4 / 3;}
+.photo-portrait > img, .photo-portrait > .photo-placeholder{aspect-ratio:4 / 5;}
+@media (max-width:860px){
+  .photo-wide > img, .photo-wide > .photo-placeholder{aspect-ratio:16 / 9;}
+}
+
+/* ---------- Research Corner page animations ---------- */
+/* intro: heading, text and photo rise in one after another on load */
+@keyframes rise-in{
+  from{opacity:0; transform:translateY(22px);}
+  to{opacity:1; transform:none;}
+}
+@keyframes photo-in{
+  from{opacity:0; transform:scale(0.96);}
+  to{opacity:1; transform:none;}
+}
+.research-intro h1{animation:rise-in .8s ease-out both;}
+.research-intro .desc{animation:rise-in .8s ease-out .15s both;}
+.research-intro .photo{animation:photo-in 1s ease-out .3s both;}
+
+/* each area title gets an orange line that draws itself in */
+.area h3{position:relative; padding-bottom:12px;}
+.area h3::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:48px;
+  height:2px;
+  border-radius:2px;
+  background:var(--accent);
+  transform-origin:left;
+  transition:transform .6s ease .2s;
+}
+.area.area-waiting h3::after{transform:scaleX(0);}
+
+/* rows light up on hover, with an orange marker on the left */
+.schedule tbody tr{transition:background-color .2s ease, opacity .7s ease, transform .7s ease;}
+.schedule tbody td:first-child{box-shadow:inset 0 0 0 transparent; transition:box-shadow .2s ease, padding-left .2s ease;}
+.schedule tbody tr:hover{background:color-mix(in srgb, var(--accent) 7%, transparent);}
+.schedule tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--accent); padding-left:12px;}
+.schedule tbody tr:hover .name{color:var(--accent);}
+.schedule tbody tr:hover td.time{color:var(--accent);}
+
+@media (prefers-reduced-motion: reduce){
+  .research-intro h1, .research-intro .desc, .research-intro .photo{animation:none;}
+  .area h3::after, .schedule tbody tr, .schedule tbody td:first-child{transition:none;}
+}
+
+/* "Next could be you": the light sweeps by every 3 seconds */
+.tile-cta::after{animation:tile-shine-fast 3s ease-in-out 1s infinite;}
+@keyframes tile-shine-fast{
+  0%{left:-60%;}
+  45%,100%{left:130%;}
+}
+@media (prefers-reduced-motion: reduce){
+  .tile-cta::after{animation:none;}
+}
+
+/* "Next could be you": a soft, blurred glow drifts across and fades,
+   while the border slowly breathes between sweeps */
+.tile-cta::after{
+  left:-80%;
+  width:70%;
+  background:radial-gradient(ellipse at center,
+    rgba(255,226,206,0.30) 0%,
+    color-mix(in srgb, var(--accent) 22%, transparent) 35%,
+    transparent 70%);
+  filter:blur(14px);
+  transform:skewX(-20deg);
+  opacity:0;
+  animation:tile-glow 3s cubic-bezier(.45,0,.25,1) 1s infinite;
+}
+@keyframes tile-glow{
+  0%{left:-80%; opacity:0;}
+  12%{opacity:1;}
+  50%{opacity:0.9;}
+  70%{left:120%; opacity:0;}
+  100%{left:120%; opacity:0;}
+}
+.tile-cta{animation:tile-breathe 3s ease-in-out 1s infinite;}
+@keyframes tile-breathe{
+  0%,100%{border-color:color-mix(in srgb, var(--accent) 25%, var(--line));}
+  50%{border-color:color-mix(in srgb, var(--accent) 60%, var(--line));}
+}
+@media (prefers-reduced-motion: reduce){
+  .tile-cta, .tile-cta::after{animation:none;}
+}
+
+/* a thinner glow for "Next could be you" */
+.tile-cta::after{width:32%; filter:blur(10px);}
+
+/* "Next could be you": a thin, sharp streak of light instead of a soft glow */
+.tile-cta::after{
+  width:10%;
+  filter:none;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 45%, transparent) 20%,
+    rgba(255,232,214,0.55) 50%,
+    color-mix(in srgb, var(--accent) 45%, transparent) 80%,
+    transparent 100%);
+}
+
+/* ---------- "Next could be you": a light runs around the border, the arrow nudges ---------- */
+/* ::before is an oversized spinning wedge of light; ::after covers all but a 2px ring of it,
+   so only the border lights up */
+.tile-cta{
+  border-color:transparent;
+  animation:none;
+  isolation:isolate;
+}
+.tile-cta::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:200%;
+  aspect-ratio:1;
+  translate:-50% -50%;
+  background:conic-gradient(from 0deg,
+    transparent 0deg,
+    transparent 250deg,
+    color-mix(in srgb, var(--accent) 60%, transparent) 320deg,
+    #FFD9C2 352deg,
+    transparent 360deg);
+  animation:border-run 3s linear infinite;
+  z-index:-2;
+  pointer-events:none;
+}
+.tile-cta::after{
+  inset:2px;
+  left:2px;
+  top:2px;
+  bottom:2px;
+  width:auto;
+  right:2px;
+  background:var(--surface-2);
+  filter:none;
+  transform:none;
+  opacity:1;
+  animation:none;
+  z-index:-1;
+}
+.tile-cta:hover::after{background:var(--accent-soft);}
+@keyframes border-run{
+  to{rotate:360deg;}
+}
+.cta-arrow{display:inline-block; animation:arrow-nudge 3s ease-in-out infinite;}
+@keyframes arrow-nudge{
+  0%,60%,100%{transform:none;}
+  70%{transform:translateX(6px);}
+  80%{transform:none;}
+  88%{transform:translateX(4px);}
+}
+@media (prefers-reduced-motion: reduce){
+  .tile-cta::before, .cta-arrow{animation:none;}
+}
+/* a thicker, brighter running light */
+.tile-cta::after{inset:3px; left:3px; top:3px; right:3px; bottom:3px;}
+.tile-cta::before{
+  background:conic-gradient(from 0deg,
+    transparent 0deg,
+    transparent 200deg,
+    color-mix(in srgb, var(--accent) 45%, transparent) 280deg,
+    var(--accent) 330deg,
+    #FFE6D6 354deg,
+    transparent 360deg);
+}
+
+/* ---------- Hero glow spills into the next section ---------- */
+/* the hero only clips sideways (so nothing scrolls horizontally) and lets its glow run on downwards */
+.hero{overflow-x:clip; overflow-y:visible; z-index:0;}
+/* the glow sits behind the following sections, which are transparent, so it shows through under their text */
+main > section:not(.hero){position:relative; z-index:1;}
+/* the shockwave and orbit layer reaches a good way below the hero too */
+.hero-plasma{bottom:auto; height:calc(100% + 900px);}
+
+/* ---------- "Next could be you": a breathing halo, in step with the border light ---------- */
+.tile-cta{
+  z-index:2;
+  animation:tile-halo 3s ease-in-out infinite;
+}
+@keyframes tile-halo{
+  0%,100%{
+    transform:none;
+    box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+  50%{
+    transform:translateY(-3px);
+    box-shadow:0 0 34px 4px color-mix(in srgb, var(--accent) 38%, transparent);
+  }
+}
+/* on hover the box stays lifted with a full glow instead of breathing */
+.tile-cta:hover{
+  animation:none;
+  transform:translateY(-3px);
+  box-shadow:0 0 0 1px var(--accent), 0 0 34px 4px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+@media (prefers-reduced-motion: reduce){
+  .tile-cta{animation:none;}
+}
+
+/* the running border light is switched off; the box keeps a thin orange border, the halo and the arrow */
+.tile-cta::before, .tile-cta::after{content:none; animation:none;}
+.tile-cta{border-color:color-mix(in srgb, var(--accent) 45%, var(--line));}
+
+/* no dashed outline on "Next could be you" */
+.tile-cta{border:none;}
+
+/* ---------- Exhibitors page animations ---------- */
+/* intro rises in on load */
+.exhibitors-head h1{animation:rise-in .8s ease-out both;}
+.exhibitors-head .desc{animation:rise-in .8s ease-out .15s both;}
+
+.tile-grid .tile{transition:background-color .25s ease;}
+
+/* hovering a logo lifts it slightly and warms its tile */
+.tile-logo-only img{transition:transform .35s cubic-bezier(.2,.7,.2,1), filter .35s ease;}
+.tile-logo-only:hover{background:#E9E4DB;}
+.tile-logo-only:hover img{transform:scale(1.08);}
+
+@media (prefers-reduced-motion: reduce){
+  .exhibitors-head h1, .exhibitors-head .desc{animation:none;}
+  .tile-grid .tile, .tile-logo-only img{transition:none;}
+}
+
+/* ---------- Buttons: stronger hover with a light sweep ---------- */
+.btn{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  transition:transform .2s ease, box-shadow .25s ease, background-color .2s ease, color .2s ease, filter .2s ease;
+}
+/* a streak of light that sweeps across the button once each time it's hovered */
+.btn::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:-80%;
+  width:55%;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
+  transform:skewX(-20deg);
+  pointer-events:none;
+  z-index:-1;
+}
+.btn:hover::after{animation:btn-shine .75s ease-out;}
+@keyframes btn-shine{
+  to{left:140%;}
+}
+.btn-primary:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.06);
+  box-shadow:0 10px 26px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 0 1px var(--accent);
+}
+.btn-ghost:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 26px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.btn:active{transform:translateY(0); box-shadow:none;}
+@media (prefers-reduced-motion: reduce){
+  .btn{transition:background-color .2s ease, color .2s ease;}
+  .btn:hover{transform:none;}
+  .btn:hover::after{animation:none;}
+}
+
+/* larger expand buttons in the FAQ */
+details.faq-item summary .plus{
+  font-size:34px;
+  line-height:1;
+  width:34px;
+  text-align:center;
+}
+
+/* "Register to exhibit" uses the same type as the site's buttons */
+.tile-cta .cta-sub{
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:15px;
+  letter-spacing:0;
+}
+
+/* bigger social media icons in the footer */
+.social-row{gap:16px;}
+.social-row a{width:48px; height:48px;}
+.social-row svg{width:24px; height:24px;}
+
+/* ---------- Phones: page links get their own row inside the header bar ---------- */
+@media (max-width:860px){
+  :root{--bar-space:128px;}
+  header.site .nav-row{flex-wrap:wrap; row-gap:4px; padding-bottom:6px;}
+  header.site nav.links{
+    display:flex;
+    order:3;
+    width:100%;
+    justify-content:space-around;
+    gap:8px;
+    padding-top:8px;
+    border-top:1px solid rgba(255,255,255,0.08);
+  }
+  header.site nav.links a{font-size:14px; padding:6px 4px;}
+}
+
+/* ---------- A small title above the 21 and 31 ---------- */
+.greeting .big-numbers{
+  grid-auto-flow:row;
+  grid-template-columns:repeat(2, auto);
+  row-gap:18px;
+}
+.numbers-title{
+  grid-column:1 / -1;
+  font-size:16px;
+  font-weight:600;
+  color:var(--muted);
+}
+
+/* ---------- Phones: page links sit behind a menu button ---------- */
+@media (max-width:860px){
+  :root{--bar-space:84px;}
+  header.site nav.links{display:none;}
+  header.site.menu-open nav.links{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:2px;
+    padding-top:8px;
+  }
+  header.site.menu-open nav.links a{
+    font-size:17px;
+    padding:12px 8px;
+    border-radius:8px;
+  }
+  header.site.menu-open nav.links a::after{left:8px; right:auto; width:28px; bottom:6px;}
+  header.site.menu-open nav.links a:active{background:rgba(255,255,255,0.06);}
+
+  .nav-cta{gap:10px;}
+  .menu-toggle{
+    display:inline-flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:5px;
+    width:44px;
+    height:40px;
+    padding:0 11px;
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:8px;
+    background:transparent;
+    cursor:pointer;
+  }
+  .menu-toggle span{
+    display:block;
+    height:2px;
+    border-radius:2px;
+    background:var(--ink);
+    transition:transform .25s ease, opacity .2s ease;
+  }
+  /* the three bars turn into a cross while the menu is open */
+  header.site.menu-open .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  header.site.menu-open .menu-toggle span:nth-child(2){opacity:0;}
+  header.site.menu-open .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+}
+@media (max-width:860px){
+  /* the open menu floats under the bar as its own panel, so the page doesn't move */
+  header.site .nav-row{position:relative; padding-bottom:10px;}
+  header.site.menu-open nav.links{
+    position:absolute;
+    top:calc(100% + 8px);
+    left:0;
+    right:0;
+    width:auto;
+    padding:8px;
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px;
+    background:rgba(23,24,27,0.92);
+    box-shadow:0 14px 34px rgba(0,0,0,0.45);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    backdrop-filter:blur(14px) saturate(140%);
+  }
+}
+
+/* portrait photos in landscape frames: keep the crop a little above centre so faces stay in view */
+.photo img.focus-upper{object-position:center 30%;}
+
+/* the Research Corner page intro is text only, so it no longer splits into two columns */
+.research-intro{grid-template-columns:1fr;}
+
+/* ---------- Warm dark background with soft orange glows ---------- */
+/* the base colours lean towards a deep brown-black so they sit well with the orange */
+:root{
+  --bg:#1A1512;
+  --surface:#241D19;
+  --surface-2:#2C2420;
+  --line:#3B322C;
+  --muted:#B3AAA3;
+}
+header.site .nav-row{background:rgba(26,21,18,0.66);}
+@media (max-width:860px){
+  header.site.menu-open nav.links{background:rgba(26,21,18,0.94);}
+}
+/* the footer is lit from both sides, like aisle lights; both glows fade out before the top edge */
+footer.site{
+  background:
+    radial-gradient(ellipse 420px 330px at 0% 280px, rgba(255,122,71,0.11), transparent 70%),
+    radial-gradient(ellipse 420px 330px at 100% 280px, rgba(255,122,71,0.11), transparent 70%);
+}
+
+/* ---------- Sections: alternating tint instead of thin dividing lines ---------- */
+.hero, section.block{border-bottom:none;}
+/* every other section gets a slightly lighter, warm tint; it's see-through so the hero's glow still shows */
+main > section.block:nth-of-type(even){background-color:rgba(255,214,190,0.035);}
+
+/* ---------- Photo and numbers: a wide photo with the two numbers stacked beside it ---------- */
+@media (min-width:861px){
+  .greeting{
+    grid-template-columns:minmax(0,1fr) 250px;
+    gap:48px;
+  }
+  .greeting .big-numbers{
+    grid-template-columns:1fr;
+    row-gap:28px;
+    padding-left:40px;
+    justify-items:center;
+    text-align:center;
+  }
+  .greeting .big-numbers .label{max-width:16ch; margin-inline:auto;}
+}
+
+/* William's photo is landscape; crop the upright frame around him */
+.photo img.focus-william{object-position:46% 35%;}
+
+/* ---------- Two floor photos side by side, the first a little wider, both the same height ---------- */
+.photo-pair{
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  gap:12px;
+  width:100%;
+  aspect-ratio:16 / 10;
+}
+.photo-pair .photo{height:100%; min-width:0;}
+.photo-pair .photo img{height:100%; aspect-ratio:auto; object-fit:cover;}
+@media (max-width:860px){
+  .photo-pair{aspect-ratio:4 / 3; gap:8px;}
+}
+
+/* ---------- Floor photos shown whole: side by side across the full width, numbers in a row below ---------- */
+.photo-pair{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  aspect-ratio:auto;
+  gap:16px;
+}
+.photo-pair .photo{height:auto;}
+.photo-pair .photo img{height:auto; aspect-ratio:3 / 2;}
+@media (min-width:861px){
+  .greeting{grid-template-columns:1fr; gap:56px;}
+  .greeting .big-numbers{
+    grid-template-columns:repeat(2, auto);
+    justify-content:center;
+    justify-items:center;
+    column-gap:120px;
+    padding-left:0;
+    border-left:none;
+    text-align:center;
+  }
+}
+@media (max-width:860px){
+  /* on phones the two photos sit one above the other */
+  .photo-pair{grid-template-columns:1fr; gap:12px;}
+}
+
+/* ---------- Numbers first, then the floor photos ---------- */
+.greeting .big-numbers{order:-1;}
+@media (max-width:860px){
+  /* the line now sits between the numbers and the photos below them */
+  .greeting .big-numbers{border-top:none; padding-top:0;}
+}
+
+/* hovering a floor photo makes it grow a little above its neighbour */
+.photo-pair .photo{
+  position:relative;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+}
+/* only on devices with a real mouse, so a tap on a phone doesn't leave a photo stuck enlarged */
+@media (hover:hover){
+  .photo-pair .photo:hover{
+    transform:scale(1.06);
+    z-index:2;
+    box-shadow:0 18px 40px rgba(0,0,0,0.5);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .photo-pair .photo{transition:none;}
+}
+
+/* ---------- Homepage: one floor photo, shown whole and centred under the numbers ---------- */
+.photo-pair.photo-single{
+  grid-template-columns:1fr;
+  max-width:860px;
+  margin-inline:auto;
+}
+
+/* ---------- Registration page: intro text beside the corridor photo ---------- */
+.register-intro{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:56px;
+  align-items:center;
+}
+.register-photo img{aspect-ratio:3 / 2; height:auto;}
+@media (max-width:860px){
+  .register-intro{grid-template-columns:1fr; gap:28px;}
+}
+
+/* ---------- Text-only exhibitor tiles (no logo yet) ---------- */
+.tile-name span{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:22px;
+  line-height:1.2;
+  text-align:center;
+  color:#1c1c1c;
+}
+
+/* ---------- SVG logos: no fixed size of their own, so give them one ---------- */
+.tile-logo-only img[src$=".svg"],
+.tile-logo-only img[src$="comsol.png"]{
+  width:56%;
+  height:46px;
+  max-height:46px;
+  object-fit:contain;
+}
+
+/* ---------- Exhibitor logos: one visual size ---------- */
+/* Every logo gets about the same area (--area), whatever its shape: wide ones get wider, tall or square ones get taller.
+   --r is each logo's width/height ratio (set on the <img>); the files in logos/trimmed have their empty margins cut off. */
+.tile-logo-only img{max-width:150px; max-height:80px;}   /* fallback for browsers without sqrt() */
+@supports (width:calc(sqrt(4) * 1px)){
+  /* the attribute selectors outrank the earlier fixed-size rule for SVGs / COMSOL, so the same size rule applies to every logo */
+  .tile-logo-only img,
+  .tile-logo-only img[src$=".svg"],
+  .tile-logo-only img[src$="comsol.png"]{
+    --area:7000;
+    width:min(calc(sqrt(var(--r) * var(--area)) * 1px), calc(var(--r) * 80px), 200px, 100%);
+    height:auto;
+    aspect-ratio:var(--r);
+    max-width:none;
+    max-height:none;
+    object-fit:contain;
+  }
+}
+
+/* logo with a text wordmark beside it (Rebase) */
+.tile-logo-only.tile-logo-text{flex-direction:row; gap:0;}
+.tile-logo-only.tile-logo-text img{height:30px; width:auto; aspect-ratio:var(--r); max-width:none; max-height:none; flex:none;}
+.logo-wordmark{
+  margin:0 0 0 6px;           /* ml-1.5 */
+  font-family:var(--font-body);
+  font-weight:700;            /* font-bold */
+  font-size:14px;             /* text-sm */
+  line-height:20px;
+  white-space:nowrap;
+}
+.logo-wordmark .wm-rebase{color:#2b4452;}
+.logo-wordmark .wm-energy{color:#009872;}
+
+/* small note under a big number */
+.num-note{
+  margin:10px auto 0;
+  max-width:22ch;
+  font-size:14px;
+  line-height:1.45;
+  color:var(--muted);
+  font-weight:400;
+}
+
+/* "Still growing" note sits beside the researchers number on wide screens (under it on narrow ones) */
+@media (min-width:960px){
+  .greeting .big-numbers .big-number:last-child{position:relative;}
+  .greeting .big-numbers .big-number:last-child .num-note{
+    position:absolute;
+    left:100%;
+    top:26px;
+    width:20ch;
+    max-width:none;
+    margin:0 0 0 32px;
+    text-align:left;
+  }
+}

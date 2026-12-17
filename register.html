@@ -1,0 +1,229 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fusion Career Fair — Registration</title>
+<meta name="description" content="Redesign concept for KTH Physics Chapter's Fusion career fair site — minimal, editorial, and built for scanning." />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=21">
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a class="brand" href="index.html">
+      <img src="fusionWordmark.png" alt="Fusion">
+    </a>
+    <nav class="links" id="site-nav">
+      <a href="exhibitors.html">Exhibitors</a>
+      <a href="research.html">Research Corner</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="register.html" aria-current="page">Registration</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block" style="padding-top:56px; border-bottom:none;">
+    <div class="wrap register-intro">
+      <div>
+        <h1 style="font-size:clamp(32px,5vw,52px); margin-top:10px;">Registration</h1>
+        <p class="desc" style="margin-top:16px; max-width:60ch; font-size:16px;">Pick a package, fill out the contact form, and we'll follow up with next steps. Registration closes December 19th.</p>
+      </div>
+      <figure class="photo register-photo">
+        <img src="photos/fair-floor-2.jpg" alt="Visitors walking along the orange carpet between booths and fairy lights at Nymble">
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap" style="margin-top:8px;">
+    <div class="pricing-grid">
+      <button type="button" class="price-card" data-package="fair" aria-pressed="true">
+        <div class="tier">Fair package</div>
+        <div class="amount">27 000<sup>kr</sup></div>
+        <ul>
+          <li>4 sqm at the fair</li>
+          <li>2 tickets to the Fusion Banquet</li>
+          <li>Your logo displayed on Fusion merchandise</li>
+        </ul>
+      </button>
+      <button type="button" class="price-card" data-package="event" aria-pressed="false">
+        <div class="tier">Event package</div>
+        <div class="amount">35 000<sup>kr</sup></div>
+        <ul>
+          <li>Everything in the Fair package</li>
+          <li>7 sqm at the fair</li>
+          <li>4 tickets to the Fusion Banquet</li>
+          <li>Dedicated event — lunch lecture or after-work</li>
+          <li>Prioritised space at the fair</li>
+        </ul>
+      </button>
+      <button type="button" class="price-card" data-package="sponsor" aria-pressed="false">
+        <div class="tier">Main sponsor</div>
+        <div class="amount">50 000<sup>kr</sup></div>
+        <ul>
+          <li>Everything in the Event package</li>
+          <li>10 sqm at the fair</li>
+          <li>6 tickets to the Fusion Banquet</li>
+          <li>Choice of fair space</li>
+          <li>Your logo clearly visible on Fusion merchandise</li>
+        </ul>
+      </button>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap" style="max-width:760px;">
+      <div class="form-card">
+        <form id="exhibitor-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="f-company">Company name</label>
+              <input id="f-company" name="company" type="text" required>
+            </div>
+            <div class="field">
+              <label for="f-contact">Name (contact)</label>
+              <input id="f-contact" name="contact" type="text" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">Telephone number (optional)</label>
+              <input id="f-phone" name="phone" type="tel">
+            </div>
+          </div>
+          <!-- hidden from people; bots that fill it in are ignored by the form service -->
+          <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-primary" type="submit" id="f-submit" style="margin-top:8px;">Submit registration</button>
+          <div class="form-success" id="f-success" role="status">Thanks, your registration has been sent. We'll get back to you by email.</div>
+          <div class="form-success form-error" id="f-error" role="alert">Something went wrong and your registration wasn't sent. Please try again, or email the details to <a href="mailto:plfusion@f.kth.se">plfusion@f.kth.se</a>.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="border-bottom:none;">
+    <div class="wrap">
+      <div class="callout">
+        <div>
+          <h3>Fusion for start-ups</h3>
+          <p>Are you a start-up and want to become an exhibitor? We offer flexible terms — get in touch directly.</p>
+        </div>
+        <a class="btn btn-ghost" href="mailto:fusion@f.kth.se">Contact fusion@f.kth.se →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-addr">
+        <h4>Find us at</h4>
+        <p>Nymble</p>
+        <p class="muted">Drottning Kristinas väg 15–19</p>
+        <p class="muted">114 28 Stockholm</p>
+        <p style="margin-top:14px;">January 20th, 2027</p>
+        <p class="muted">10:00 – 15:00</p>
+        <div class="social-row">
+          <a href="https://www.instagram.com/fusionkth/" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.facebook.com/fusionkth" aria-label="Facebook" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M14 4c-2.21 0-4 1.79-4 4v2H8v3h2v7h3v-7h2.64l.36-3h-3V8c0-.55.45-1 1-1h2V4h-2z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/fusion-fysiksektionens-arbetsmarknadsdag/" aria-label="LinkedIn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8.2" r="0.9" fill="currentColor" stroke="none"/><path d="M8 11v6M12 17v-3.5c0-1.4 1-2.3 2.2-2.3S16 12.1 16 13.5V17" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="exhibitors.html">Exhibitors</a>
+        <a href="research.html">Research Corner</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+      <div>
+        <h4>Fusion</h4>
+        <p class="muted" style="font-size:14px;">Organized by the Physics Chapter's Business Relations Committee at KTH.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2027 Fusion — KTH Physics Chapter</span>
+    </div>
+  </div>
+</footer>
+
+<script src="menu.js"></script>
+
+<script>
+  // registrations are sent to plfusion@f.kth.se through FormSubmit (formsubmit.co),
+  // since the site itself has no server. The very first submission makes FormSubmit
+  // email an activation link to that address, which must be clicked once.
+  (function () {
+    var form = document.getElementById('exhibitor-form');
+    if (!form) return;
+    var ENDPOINT = 'https://formsubmit.co/ajax/plfusion@f.kth.se';
+    var NAMES = { fair: 'Fair package (27 000 kr)', event: 'Event package (35 000 kr)', sponsor: 'Main sponsor (50 000 kr)' };
+    var button = document.getElementById('f-submit');
+    var ok = document.getElementById('f-success');
+    var err = document.getElementById('f-error');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = form.elements;
+      var pkg = document.querySelector('.price-card[aria-pressed="true"]');
+      var company = f.company.value.trim();
+      var data = {
+        'Company': company,
+        'Contact person': f.contact.value.trim(),
+        'Email': f.email.value.trim(),
+        'Telephone': f.phone.value.trim() || '-',
+        'Package': pkg ? NAMES[pkg.dataset.package] : '-',
+        '_subject': 'Exhibitor registration Fusion 2027: ' + company,
+        '_replyto': f.email.value.trim(),
+        '_template': 'table',
+        '_honey': f._honey.value
+      };
+
+      ok.classList.remove('show');
+      err.classList.remove('show');
+      button.disabled = true;
+      button.textContent = 'Sending…';
+
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (res) { return res.json().then(function (j) { return res.ok && String(j.success) === 'true'; }); })
+        .then(function (sent) {
+          if (!sent) throw new Error('not sent');
+          ok.classList.add('show');
+          form.reset();
+        })
+        .catch(function () { err.classList.add('show'); })
+        .then(function () {
+          button.disabled = false;
+          button.textContent = 'Submit registration';
+        });
+    });
+  })();
+</script>
+
+<script>
+  // clicking a package card selects it; the chosen card is sent with the registration
+  (function () {
+    var cards = document.querySelectorAll('.price-card[data-package]');
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () {
+        cards.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+      });
+    });
+  })();
+</script>

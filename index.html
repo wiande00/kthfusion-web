@@ -1,0 +1,505 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fusion Career Fair</title>
+<meta name="description" content="Redesign concept for KTH Physics Chapter's Fusion career fair site — minimal, editorial, and built for scanning." />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=21">
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a class="brand" href="index.html">
+      <img src="fusionWordmark.png" alt="Fusion">
+    </a>
+    <nav class="links" id="site-nav">
+      <a href="exhibitors.html">Exhibitors</a>
+      <a href="research.html">Research Corner</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="register.html">Registration</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+<main>
+  <section class="hero">
+    <canvas class="hero-plasma" aria-hidden="true"></canvas>
+    <div class="hero-spot" aria-hidden="true"></div>
+    <img class="hero-hex" src="fusionLogo.png" alt="">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1>Fusion</h1>
+        <p class="hero-when">Wednesday 20 January 2027</p>
+        <p class="hero-where">Nymble, KTH Campus · 10:00–15:00</p>
+        <details class="cal">
+          <summary>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke-linecap="round"/></svg>
+            Add to calendar
+          </summary>
+          <div class="cal-menu">
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Fusion%202027&amp;dates=20270120T090000Z%2F20270120T140000Z&amp;details=The%20Physics%20Chapter%27s%20career%20fair%20at%20KTH.&amp;location=Nymble%2C%20Drottning%20Kristinas%20v%C3%A4g%2015%E2%80%9319%2C%20114%2028%20Stockholm" target="_blank" rel="noopener">Google Calendar</a>
+            <a href="fusion-2027.ics">Apple Calendar or Outlook</a>
+          </div>
+        </details>
+        <div class="hero-days" id="days-to-go" hidden>
+          <div class="unit"><span class="num" data-unit="d"></span><span class="label">days</span></div>
+          <div class="unit"><span class="num" data-unit="h"></span><span class="label">hours</span></div>
+          <div class="unit"><span class="num" data-unit="m"></span><span class="label">minutes</span></div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="register.html">Exhibit at Fusion</a>
+          <a class="btn btn-ghost btn-lg" href="exhibitors.html">See the exhibitors</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap greeting">
+      <div class="photo-pair photo-single">
+        <figure class="photo">
+          <img src="photos/fair-floor.jpg" alt="Students visiting company booths on the orange-carpeted fair floor at Nymble">
+        </figure>
+      </div>
+      <div class="big-numbers">
+        <p class="numbers-title">This year at Fusion 2027</p>
+        <div class="big-number">
+          <div class="num">29</div>
+          <div class="label">exhibitors</div>
+        </div>
+        <div class="big-number">
+          <div class="num">21</div>
+          <div class="label">researchers at the Research Corner</div>
+          <p class="num-note">Still growing – more researchers are joining.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap lead-note">
+      <div class="greeting-text intro">
+        <h2>What is Fusion?</h2>
+        <p>The Physics Chapter's annual career fair at KTH, bringing Engineering Physics and Engineering Mathematics students together with companies and researchers for a day at Nymble.</p>
+        <p>The day features company booths and the Research Corner, and wraps up with an evening banquet.</p>
+        <p>Hope to see you there!</p>
+        <p class="signature">William Andersson, Project Lead Fusion 2027</p>
+      </div>
+      <figure class="photo photo-portrait">
+        <img src="photos/william-andersson.jpg" alt="William Andersson, project lead of Fusion 2027" class="focus-william">
+      </figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Some of our exhibitors at Fusion 2027</h2>
+        <a class="text-link" href="exhibitors.html">All exhibitors →</a>
+      </div>
+      <div class="tile-grid">
+        <div class="tile tile-logo-only"><img src="logos/trimmed/ericsson.png" alt="Ericsson" style="--r:1.14"></div>
+        <div class="tile tile-logo-only"><img src="logos/trimmed/modulai.png" alt="Modulai" style="--r:2.733"></div>
+        <div class="tile tile-logo-only"><img src="logos/trimmed/vinterstellar.png" alt="Vinterstellar" style="--r:2.581"></div>
+        <div class="tile tile-logo-only"><img src="logos/trimmed/coherent.png" alt="Coherent" style="--r:4.625"></div>
+        <div class="tile tile-logo-only"><img src="logos/trimmed/sunstone.png" alt="Sunstone" style="--r:9.045"></div>
+        <div class="tile tile-logo-only"><img src="logos/trimmed/foi.png" alt="FOI" style="--r:1.374"></div>
+        <div class="tile tile-logo-only"><img src="logos/trimmed/echo-state.png" alt="Echo State" style="--r:2.64"></div>
+        <div class="tile tile-logo-only"><img src="logos/trimmed/gradr.png" alt="Gradr" style="--r:3.532"></div>
+        <div class="tile tile-logo-only"><img src="logos/trimmed/studybuddy.png" alt="Studybuddy" style="--r:4.974"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="border-bottom:none;">
+    <div class="wrap research-teaser">
+      <div>
+        <h2>The Research Corner</h2>
+        <p class="desc">Curious about a PhD? Meet KTH researchers and ask them anything.</p>
+        <a class="text-link" href="research.html">See who's coming →</a>
+      </div>
+      <figure class="photo photo-side">
+        <img src="photos/research-corner.jpg" alt="A student talking with a KTH researcher in front of her research poster at the Research Corner" class="focus-upper">
+      </figure>
+    </div>
+  </section>
+</main>
+
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-addr">
+        <h4>Find us at</h4>
+        <p>Nymble</p>
+        <p class="muted">Drottning Kristinas väg 15–19</p>
+        <p class="muted">114 28 Stockholm</p>
+        <p style="margin-top:14px;">January 20th, 2027</p>
+        <p class="muted">10:00 – 15:00</p>
+        <div class="social-row">
+          <a href="https://www.instagram.com/fusionkth/" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.facebook.com/fusionkth" aria-label="Facebook" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M14 4c-2.21 0-4 1.79-4 4v2H8v3h2v7h3v-7h2.64l.36-3h-3V8c0-.55.45-1 1-1h2V4h-2z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/fusion-fysiksektionens-arbetsmarknadsdag/" aria-label="LinkedIn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8.2" r="0.9" fill="currentColor" stroke="none"/><path d="M8 11v6M12 17v-3.5c0-1.4 1-2.3 2.2-2.3S16 12.1 16 13.5V17" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="exhibitors.html">Exhibitors</a>
+        <a href="research.html">Research Corner</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+      <div>
+        <h4>Fusion</h4>
+        <p class="muted" style="font-size:14px;">Organized by the Physics Chapter's Business Relations Committee at KTH.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2027 Fusion — KTH Physics Chapter</span>
+    </div>
+  </div>
+</footer>
+
+<script src="menu.js"></script>
+
+<script>
+  // the big numbers count up from zero when they scroll into view, then a light sweeps across them
+  (function () {
+    var nums = document.querySelectorAll('.greeting .big-number .num');
+    if (!nums.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    nums.forEach(function (el) {
+      el.dataset.target = el.textContent.trim();
+      el.textContent = '0';
+      el.closest('.big-number').classList.add('is-waiting');
+    });
+
+    function countUp(el, delay) {
+      var target = parseInt(el.dataset.target, 10);
+      var box = el.closest('.big-number');
+      setTimeout(function () {
+        box.classList.remove('is-waiting');
+        var start = performance.now();
+        var duration = 1400;
+        (function tick(now) {
+          var t = Math.min(1, (now - start) / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(target * eased);
+          if (t < 1) requestAnimationFrame(tick);
+          else el.classList.add('shine');
+        })(start);
+      }, delay);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        nums.forEach(function (el, i) { countUp(el, i * 200); });
+      });
+    }, { threshold: 0.5 });
+    io.observe(nums[0].closest('.big-numbers'));
+  })();
+</script>
+
+<script>
+  // the project lead's message rises in line by line when it scrolls into view
+  (function () {
+    var section = document.querySelector('.lead-note');
+    if (!section || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var items = section.querySelectorAll('.greeting-text > *, .photo');
+    items.forEach(function (el, i) {
+      el.classList.add('reveal', 'is-waiting');
+      el.style.transitionDelay = (i * 120) + 'ms';
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        items.forEach(function (el) { el.classList.remove('is-waiting'); });
+      });
+    }, { threshold: 0.3 });
+    io.observe(section);
+  })();
+</script>
+
+<script>
+  // close the calendar menu when clicking anywhere else
+  document.addEventListener('click', function (e) {
+    var cal = document.querySelector('details.cal');
+    if (cal && cal.open && !cal.contains(e.target)) cal.open = false;
+  });
+</script>
+
+<script>
+  (function () {
+    var el = document.getElementById('days-to-go');
+    if (!el) return;
+    // doors open 10:00 Stockholm time and close at 15:00
+    var start = new Date('2027-01-20T10:00:00+01:00').getTime();
+    var end = new Date('2027-01-20T15:00:00+01:00').getTime();
+    var cells = {};
+    el.querySelectorAll('[data-unit]').forEach(function (n) { cells[n.dataset.unit] = n; });
+
+    function update() {
+      var now = Date.now();
+      if (now >= end) { el.hidden = true; return; }
+      if (now >= start) {
+        el.innerHTML = '<div class="unit"><span class="num">Today</span><span class="label">see you at Nymble</span></div>';
+        el.hidden = false;
+        return;
+      }
+      var mins = Math.floor((start - now) / 60000);
+      var d = Math.floor(mins / 1440);
+      var h = Math.floor(mins / 60) % 24;
+      var m = mins % 60;
+      cells.d.textContent = d;
+      cells.h.textContent = h;
+      cells.m.textContent = m < 10 ? '0' + m : m;
+      cells.d.nextElementSibling.textContent = d === 1 ? 'day' : 'days';
+      cells.h.nextElementSibling.textContent = h === 1 ? 'hour' : 'hours';
+      cells.m.nextElementSibling.textContent = m === 1 ? 'minute' : 'minutes';
+      el.hidden = false;
+    }
+    update();
+    setInterval(update, 15000);
+  })();
+</script>
+
+<script>
+  (function () {
+    var hero = document.querySelector('.hero');
+    var canvas = document.querySelector('.hero-plasma');
+    var hex = document.querySelector('.hero-hex');
+    if (!hero || !canvas || !hex || !canvas.getContext) return;
+
+    var ctx = canvas.getContext('2d');
+    var ORANGE = '255,122,71';
+    var W = 0, H = 0;
+    var box = { x: 0, y: 0, w: 0, h: 0 };
+    var cx = 0, cy = 0, R = 0;
+    var rings = [];
+
+    // three tilted orbits around the logo; sizes are multiples of the logo's half-width
+    // a point marked { wide: true } would only appear when the logo is large (desktop)
+    var orbits = [
+      { rx: 1.55, ry: 0.42, tilt: -0.35, points: [{ a: 0.0, v: 0.9 }, { a: 3.3, v: 0.9 }] },
+      { rx: 1.80, ry: 0.36, tilt: 0.55, points: [{ a: 1.6, v: -0.7 }] },
+      { rx: 1.35, ry: 0.50, tilt: 1.45, points: [{ a: 4.2, v: 1.1 }, { a: 0.9, v: 1.1 }] }
+    ];
+    // S scales dots, glows and lines with the logo so they look as bold on desktop as on a phone;
+    // K pulls the orbits a little closer to a large logo so they feel compact
+    var S = 1, K = 1, wide = false;
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var h = hero.getBoundingClientRect();
+      var r = hex.getBoundingClientRect();
+      box = { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height };
+      cx = box.x + box.w / 2;
+      cy = box.y + box.h / 2;
+      R = box.w / 2;
+      S = Math.max(1, Math.min(2.2, R / 70));
+      wide = R > 100;
+      K = wide ? 0.85 : 1;
+      // make the drawing layer tall enough for the big shockwave's whole journey
+      // (its radius plus its soft edge), so it is never cut off at the bottom
+      canvas.style.height = Math.ceil(cy + reach() + 200) + 'px';
+      W = canvas.clientWidth;
+      H = canvas.clientHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // ---- shockwave rings ----
+
+    // distance from the logo to the farthest corner of the hero
+    // (measured against the hero, not the taller drawing layer)
+    function reach() {
+      var dx = Math.max(cx, hero.clientWidth - cx);
+      var dy = Math.max(cy, hero.clientHeight - cy);
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+    // a soft ring: a radial gradient that peaks at the ring's radius
+    function drawRing(r, width, alpha) {
+      var g = ctx.createRadialGradient(cx, cy, Math.max(0, r - width), cx, cy, r + width);
+      g.addColorStop(0, 'rgba(' + ORANGE + ',0)');
+      g.addColorStop(0.5, 'rgba(' + ORANGE + ',' + alpha + ')');
+      g.addColorStop(1, 'rgba(' + ORANGE + ',0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + width, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawRings(now) {
+      for (var i = rings.length - 1; i >= 0; i--) {
+        var ring = rings[i];
+        var t = (now - ring.start) / ring.duration;
+        if (t >= 1) { rings.splice(i, 1); continue; }
+        var p = easeOut(t);
+        var r = R * 0.6 + (ring.to - R * 0.6) * p;
+        drawRing(r, ring.width * (1 + p), ring.alpha * (1 - t));
+      }
+    }
+
+    function shockwave(now) {
+      rings.push({ start: now, duration: 2400, to: reach() + 80, width: 40, alpha: 0.55 });
+    }
+
+    function heartbeat() {
+      rings.push({ start: performance.now(), duration: 3200, to: reach() * 0.7, width: 14, alpha: 0.18 });
+    }
+
+    // ---- plasma orbits ----
+
+    // the hexagon's outline, so rings and the far side of each orbit pass behind the logo
+    function hexPath() {
+      var b = box;
+      ctx.moveTo(b.x + b.w * 0.5, b.y + b.h * 0.01);
+      ctx.lineTo(b.x + b.w * 0.97, b.y + b.h * 0.25);
+      ctx.lineTo(b.x + b.w * 0.97, b.y + b.h * 0.75);
+      ctx.lineTo(b.x + b.w * 0.5, b.y + b.h * 0.99);
+      ctx.lineTo(b.x + b.w * 0.03, b.y + b.h * 0.75);
+      ctx.lineTo(b.x + b.w * 0.03, b.y + b.h * 0.25);
+      ctx.closePath();
+    }
+
+    function pointOn(o, a) {
+      var x = Math.cos(a) * o.rx * R * K;
+      var y = Math.sin(a) * o.ry * R * K;
+      var c = Math.cos(o.tilt), s = Math.sin(o.tilt);
+      return { x: cx + x * c - y * s, y: cy + x * s + y * c };
+    }
+
+    // sin(a) > 0 is the half of the orbit nearest the viewer
+    function isFront(a) { return Math.sin(a) > 0; }
+
+    function drawOrbitHalf(o, front, alpha) {
+      ctx.beginPath();
+      var start = front ? 0 : Math.PI;
+      for (var i = 0; i <= 48; i++) {
+        var p = pointOn(o, start + (i / 48) * Math.PI);
+        if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+      }
+      ctx.strokeStyle = 'rgba(' + ORANGE + ',' + alpha + ')';
+      ctx.lineWidth = Math.max(1, 0.8 * S);
+      ctx.stroke();
+    }
+
+    function drawPoint(o, pt, front, alpha) {
+      if (pt.wide && !wide) return;
+      // a short fading tail behind the glowing head; more, bigger dots when the logo is large
+      var n = Math.round(14 * S);
+      for (var k = n; k >= 0; k--) {
+        var a = pt.a - Math.sign(pt.v) * k * (0.49 / n);
+        if (isFront(a) !== front) continue;
+        var p = pointOn(o, a);
+        var f = 1 - k / (n + 1);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, (1 + 2.2 * f) * S, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,' + Math.round(150 + 70 * f) + ',' + Math.round(100 + 90 * f) + ',' + (alpha * f * 0.9) + ')';
+        ctx.fill();
+      }
+      if (isFront(pt.a) !== front) return;
+      var h = pointOn(o, pt.a);
+      var gr = 14 * S;
+      var g = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, gr);
+      g.addColorStop(0, 'rgba(255,230,210,' + alpha + ')');
+      g.addColorStop(0.3, 'rgba(' + ORANGE + ',' + (alpha * 0.6) + ')');
+      g.addColorStop(1, 'rgba(' + ORANGE + ',0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, gr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function draw(now, fade) {
+      ctx.clearRect(0, 0, W, H);
+
+      // behind the logo: the rings and the far side of each orbit
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, W, H);
+      hexPath();
+      ctx.clip('evenodd');
+      drawRings(now);
+      orbits.forEach(function (o) {
+        drawOrbitHalf(o, false, 0.10 * fade);
+        o.points.forEach(function (pt) { drawPoint(o, pt, false, 0.45 * fade); });
+      });
+      ctx.restore();
+
+      // in front of the logo: the near side of each orbit
+      orbits.forEach(function (o) {
+        drawOrbitHalf(o, true, 0.22 * fade);
+        o.points.forEach(function (pt) { drawPoint(o, pt, true, 0.95 * fade); });
+      });
+    }
+
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    resize();
+    window.addEventListener('resize', function () { resize(); if (reduced) draw(0, 1); });
+    if (!hex.complete) hex.addEventListener('load', function () { resize(); if (reduced) draw(0, 1); });
+
+    // with reduced motion, show the orbits standing still and skip the rings
+    if (reduced) { draw(0, 1); return; }
+
+    // everything starts when the spotlight surges on, 38% into its animation;
+    // we read the spotlight's own animation clock so the two stay in step
+    var spot = document.querySelector('.hero-spot');
+    var spotAnim = spot && spot.getAnimations ? spot.getAnimations()[0] : null;
+    var surgeAt = 0;
+    if (spot) {
+      var cs = getComputedStyle(spot);
+      surgeAt = (parseFloat(cs.animationDelay) + parseFloat(cs.animationDuration) * 0.38) * 1000 || 0;
+    }
+    var loadedAt = performance.now();
+    var litAt = null;
+    var last = null;
+
+    function step(now) {
+      if (litAt === null) {
+        var t = spotAnim && spotAnim.currentTime != null ? spotAnim.currentTime : now - loadedAt;
+        if (t >= surgeAt) {
+          litAt = now;
+          resize();
+          shockwave(now);
+          setTimeout(function () {
+            heartbeat();
+            setInterval(heartbeat, 4000);
+          }, 2600);
+        }
+      }
+      var dt = last === null ? 0 : Math.min(now - last, 50) / 1000;
+      last = now;
+      if (litAt !== null) {
+        var fade = Math.min(1, (now - litAt) / 1500);
+        orbits.forEach(function (o) {
+          o.points.forEach(function (pt) { pt.a += pt.v * dt; });
+        });
+        draw(now, fade);
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  })();
+</script>
