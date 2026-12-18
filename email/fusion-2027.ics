@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fusion 2027//kthfusion.com//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fusion-2027-20270120@kthfusion.com
+DTSTAMP:20261218T090000Z
+DTSTART:20270120T090000Z
+DTEND:20270120T150000Z
+SUMMARY:Fusion 2027
+LOCATION:Nymble\, Drottning Kristinas väg 15-19\, Stockholm
+DESCRIPTION:Fusion 2027\, the Physics Chapter's career fair at KTH. 29 comp
+ anies\, more than at any Fusion before. Thesis\, summer jobs\, internships
+  and first jobs. All companies: https://kthfusion.com
+URL:https://kthfusion.com
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fusion 2027 in Nymble today
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
