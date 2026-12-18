@@ -34,14 +34,14 @@
       <div class="hero-text">
         <h1>Fusion</h1>
         <p class="hero-when">Wednesday 20 January 2027</p>
-        <p class="hero-where">Nymble, KTH Campus · 10:00–15:00</p>
+        <p class="hero-where">Nymble, KTH Campus · 10:00–16:00</p>
         <details class="cal">
           <summary>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke-linecap="round"/></svg>
             Add to calendar
           </summary>
           <div class="cal-menu">
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Fusion%202027&amp;dates=20270120T090000Z%2F20270120T140000Z&amp;details=The%20Physics%20Chapter%27s%20career%20fair%20at%20KTH.&amp;location=Nymble%2C%20Drottning%20Kristinas%20v%C3%A4g%2015%E2%80%9319%2C%20114%2028%20Stockholm" target="_blank" rel="noopener">Google Calendar</a>
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Fusion%202027&amp;dates=20270120T090000Z%2F20270120T150000Z&amp;details=The%20Physics%20Chapter%27s%20career%20fair%20at%20KTH.&amp;location=Nymble%2C%20Drottning%20Kristinas%20v%C3%A4g%2015%E2%80%9319%2C%20114%2028%20Stockholm" target="_blank" rel="noopener">Google Calendar</a>
             <a href="fusion-2027.ics">Apple Calendar or Outlook</a>
           </div>
         </details>
@@ -72,7 +72,7 @@
           <div class="label">exhibitors</div>
         </div>
         <div class="big-number">
-          <div class="num">21</div>
+          <div class="num">31</div>
           <div class="label">researchers at the Research Corner</div>
           <p class="num-note">Still growing – more researchers are joining.</p>
         </div>
@@ -139,7 +139,7 @@
         <p class="muted">Drottning Kristinas väg 15–19</p>
         <p class="muted">114 28 Stockholm</p>
         <p style="margin-top:14px;">January 20th, 2027</p>
-        <p class="muted">10:00 – 15:00</p>
+        <p class="muted">10:00 – 16:00</p>
         <div class="social-row">
           <a href="https://www.instagram.com/fusionkth/" aria-label="Instagram" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
@@ -248,9 +248,9 @@
   (function () {
     var el = document.getElementById('days-to-go');
     if (!el) return;
-    // doors open 10:00 Stockholm time and close at 15:00
+    // doors open 10:00 Stockholm time and close at 16:00
     var start = new Date('2027-01-20T10:00:00+01:00').getTime();
-    var end = new Date('2027-01-20T15:00:00+01:00').getTime();
+    var end = new Date('2027-01-20T16:00:00+01:00').getTime();
     var cells = {};
     el.querySelectorAll('[data-unit]').forEach(function (n) { cells[n.dataset.unit] = n; });
 
